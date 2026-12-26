@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Victor Santos | Dados, BI e automação de processos</title>
+<meta name="description" content="Portfólio de Victor Santos: relatórios em Power BI, automações com PowerShell e Power Automate e projetos de dados em Saúde Ocupacional. Rio de Janeiro.">
+<meta name="theme-color" content="#0f2833">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Victor Santos | Dados, BI e automação de processos">
+<meta property="og:description" content="Um relatório que você pode filtrar aqui mesmo, com a medida DAX de cada número, e as automações que rodam todos os dias.">
+<meta property="og:image" content="/assets/img/og.png">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="faixa topo-in">
+    <a class="marca" href="#inicio" aria-label="Victor Santos, início">Victor Santos</a>
+    <nav aria-label="Seções">
+      <a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#stack">Stack</a><a href="#estudos">Estudos</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a>
+    </nav>
+    <a class="bt bt-p" href="/assets/Victor-Santos-Curriculo.pdf" download>Baixar currículo</a>
+  </div>
+</header>
+
+<main id="conteudo">
+<section id="inicio" class="faixa abre">
+  <h1>Victor Santos</h1>
+  <div class="abre-txt">
+    <p class="cargo">Dados, BI e automação de processos</p>
+    <p>Pego rotina feita à mão em planilha, portal e PDF e transformo em base confiável, automação com log e indicador que a diretoria entende. Trabalho com Saúde Ocupacional em uma empresa do setor de óleo e gás e curso Ciência de Dados.</p>
+    <p class="acoes"><a class="bt bt-p" href="#projetos">Ver projetos</a><a class="bt" href="https://github.com/vitoliro" rel="noopener">GitHub</a><a class="bt" href="https://www.linkedin.com/in/victorsantos-dados" rel="noopener">LinkedIn</a></p>
+  </div>
+</section>
+
+<section class="faixa" aria-labelledby="bi-t">
+  <div class="bi" id="bi">
+    <div class="bi-cab">
+      <div>
+        <h2 id="bi-t">Controle de ASOs, vencimentos em 90 dias</h2>
+        <p>Clique em uma unidade, uma faixa ou um número. Base fictícia de 2.900 colaboradores, a mesma do relatório em Power BI.</p>
+      </div>
+      <div class="bi-filtros">
+        <div class="seg" role="group" aria-label="Empresa">
+          <button type="button" data-emp="" aria-pressed="true">Todas</button><button type="button" data-emp="Alfa" aria-pressed="false">Alfa</button><button type="button" data-emp="Beta" aria-pressed="false">Beta</button>
+        </div>
+        <button type="button" class="limpar" id="limpar" disabled>Limpar filtros</button>
+      </div>
+    </div>
+    <div class="kpis" id="kpis" role="group" aria-label="Indicadores: escolha um para ver a medida DAX"></div>
+    <div class="bi-corpo">
+      <div class="graf"><h3>Situação por faixa de vencimento</h3>
+        <ul class="leg"><li class="s0">Realizado</li><li class="s1">Agendado</li><li class="s2">Sem agendamento</li></ul>
+        <div id="g-faixa"></div></div>
+      <div class="graf"><h3>Sem agendamento, por unidade</h3><p class="sub">Onde agir primeiro</p><div id="g-uni"></div></div>
+      <div class="dax"><h3 id="dax-t"></h3><p id="dax-d"></p><pre tabindex="0" aria-label="Medida DAX"><code id="dax-c"></code></pre></div>
+    </div>
+    <p class="sr" aria-live="polite" id="bi-live"></p>
+  </div>
+</section>
+
+<section id="sobre" class="faixa duas">
+  <h2>Sobre mim</h2>
+  <div class="prosa">
+    <p>Entrei no Departamento Pessoal em junho de 2026 para cuidar do controle de ASOs, os atestados de saúde ocupacional, de cerca de 2.900 colaboradores. Quase tudo era manual: consultar o portal da clínica, cobrar vencidos, tirar desligados da base, arquivar PDF.</p>
+    <p>Fui automatizando uma rotina de cada vez, sozinho e sem licença premium, com o que a empresa já tinha: Excel, SharePoint, Power Automate e PowerShell. Hoje a equipe usa essas ferramentas todos os dias e a diretoria acompanha os números em Power BI.</p>
+    <p>Conhecer o processo por dentro é o que me ajuda a fazer a pergunta certa antes de abrir o relatório. O próximo passo é aprofundar a base técnica, na faculdade e na preparação para a PL-300.</p>
+  </div>
+  <div class="horas">
+    <h3>Cerca de 120 horas devolvidas à equipe por mês</h3>
+    <ol id="horas">
+      <li style="--v:42"><span>Consulta de liberação no portal da clínica</span><b>42 h ou mais</b></li>
+      <li style="--v:35"><span>Lembretes por e-mail e Teams, 400+ pessoas</span><b>35 h</b></li>
+      <li style="--v:21"><span>Desligamentos</span><b>21 h</b></li>
+      <li style="--v:15"><span>PDFs arquivados na pasta certa</span><b>12 a 18 h</b></li>
+      <li style="--v:9"><span>Conferência de novos funcionários</span><b>9 h ou mais</b></li>
+    </ol>
+    <p class="nota">Volume do mês vezes o tempo manual que cada item levava. Os tempos são estimativa da equipe; os 365 PDFs de outubro vêm do log. <a href="https://github.com/vitoliro/automacao-saude-ocupacional/blob/main/docs/metodo-economia.md" rel="noopener">Ver o método</a></p>
+  </div>
+</section>
+
+<section id="projetos" class="faixa">
+  <div class="tit"><h2>Projetos</h2><p>Os dois relatórios e os scripts são públicos, com dados fictícios. Os sistemas internos aparecem descritos, sem nome de empresa, clínica ou pessoa.</p></div>
+
+  <article class="rel">
+    <div class="rel-txt">
+      <h3>Controle de ASOs e vencimentos</h3>
+      <p>Relatório de 5 páginas em Power BI que responde quantos exames vencem, quanto já está coberto e onde agir primeiro.</p>
+      <ul>
+        <li>Modelo com fatos e dimensões, 24 medidas DAX e calendário de dias úteis</li>
+        <li>Mapa de calor por unidade e faixa, com a lista de pendências críticas e o gestor responsável</li>
+        <li>Páginas de antecipação, faltas com reincidência e desligamentos</li>
+      </ul>
+      <p class="tec">Power BI, DAX, Power Query, PBIP</p>
+      <a class="bt" href="https://github.com/vitoliro/powerbi-saude-ocupacional" rel="noopener">Abrir no GitHub</a>
+    </div>
+    <div class="gal" data-gal="Controle de ASOs">
+      <button type="button" class="gal-g"><img src="/assets/img/asos-01-visao-geral.webp" width="895" height="498" alt="Visão geral: 864 vencimentos em 90 dias, 148 vencidos e cobertura de 48,3%"></button>
+      <div class="gal-m">
+        <button type="button" aria-pressed="true" data-src="asos-01-visao-geral" data-alt="Visão geral: 864 vencimentos em 90 dias, 148 vencidos e cobertura de 48,3%">Visão geral</button>
+        <button type="button" aria-pressed="false" data-src="asos-02-por-unidade" data-alt="Por unidade: mapa de calor por faixa de vencimento e lista de pendências críticas">Por unidade</button>
+        <button type="button" aria-pressed="false" data-src="asos-03-antecipacao" data-alt="Antecipação: quantos dias antes do vencimento os exames são feitos">Antecipação</button>
+        <button type="button" aria-pressed="false" data-src="asos-05-desligamentos" data-alt="Desligamentos registrados pelo fluxo automático">Desligamentos</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="rel">
+    <div class="rel-txt">
+      <h3>Custos de exames e tabela unificada</h3>
+      <p>Relatório de 12 páginas que compara duas empresas atendidas pelo mesmo prestador e simula uma tabela de preços única.</p>
+      <ul>
+        <li>De R$ 57,3 mil para R$ 50,2 mil por mês na simulação, queda de 12,4%</li>
+        <li>Gráfico de ponte que mostra de onde vem cada real de economia</li>
+        <li>49 medidas DAX, cinco cenários, ranking e Pareto com Top N dinâmico</li>
+      </ul>
+      <p class="tec">Power BI, DAX, Power Query, PBIP</p>
+      <a class="bt" href="https://github.com/vitoliro/powerbi-saude-ocupacional" rel="noopener">Abrir no GitHub</a>
+    </div>
+    <div class="gal" data-gal="Custos de exames">
+      <button type="button" class="gal-g"><img loading="lazy" src="/assets/img/custos-01-resumo.webp" width="886" height="494" alt="Resumo: custo atual de R$ 57.323 contra R$ 50.223 com a tabela unificada"></button>
+      <div class="gal-m">
+        <button type="button" aria-pressed="true" data-src="custos-01-resumo" data-alt="Resumo: custo atual de R$ 57.323 contra R$ 50.223 com a tabela unificada">Resumo</button>
+        <button type="button" aria-pressed="false" data-src="custos-05-cenarios" data-alt="Comparação entre cenários de tabela">Cenários</button>
+        <button type="button" aria-pressed="false" data-src="custos-08-novo-preco-impacto" data-alt="Impacto do novo preço">Impacto</button>
+        <button type="button" aria-pressed="false" data-src="custos-11-novo-preco-maiores-custos" data-alt="Pareto dos maiores custos">Maiores custos</button>
+      </div>
+    </div>
+  </article>
+
+  <h3 class="prod-t">Em uso na empresa</h3>
+  <p class="prod-s">Feitos por mim, do desenho à operação. Abra cada um para ver o caminho do dado e o cuidado que ele exigiu.</p>
+  <div class="prod" id="prod"></div>
+  <p class="nota">Scripts reescritos, diagramas e um ambiente de teste estão em <a href="https://github.com/vitoliro/automacao-saude-ocupacional" rel="noopener">automacao-saude-ocupacional</a>. O código dos robôs que acessam o portal da clínica não é publicado, porque exporia o sistema de um terceiro.</p>
+</section>
+
+<section id="stack" class="faixa duas">
+  <h2>Stack</h2>
+  <dl class="stack">
+    <div><dt>Análise e BI</dt><dd>Power BI, DAX, modelagem dimensional, Power Query (M), Excel avançado</dd></div>
+    <div><dt>Automação</dt><dd>PowerShell, Power Automate, Office Scripts, JavaScript para automação de portais (RPA)</dd></div>
+    <div><dt>Dados e plataforma</dt><dd>SharePoint, Microsoft 365, TOTVS RM como fonte, Power Apps, GitHub</dd></div>
+    <div><dt>Em teste no trabalho</dt><dd>Databricks, com a base e o painel de PCMSO</dd></div>
+    <div><dt>Estudando</dt><dd>SQL (curso da FGV concluído, prática em SQLite), algoritmos em C++ e Python na faculdade, conteúdo da PL-300</dd></div>
+  </dl>
+</section>
+
+<section id="estudos" class="faixa">
+  <div class="tit"><h2>Estudos</h2><p>Duas trilhas em paralelo: a faculdade dá a base e o Power BI entra direto nos relatórios que eu publico.</p></div>
+  <div class="trilhas">
+    <article>
+      <h3>Tecnólogo em Ciência de Dados</h3>
+      <p class="onde">Afya Unigranrio, agosto de 2026 a fevereiro de 2029</p>
+      <h4>Neste semestre</h4>
+      <p>Algoritmos e Programação, Lógica Computacional, Matemática Computacional, Introdução à Inteligência Artificial, Organização e Arquitetura de Computadores, Tecnologia, Dados e Inovação Profissional.</p>
+      <h4>O que vem pela frente</h4>
+      <p>Banco de dados relacional e não relacional, estatística, Python e R, governança de dados, big data, machine learning e computação em nuvem.</p>
+    </article>
+    <article>
+      <h3>Power BI, rumo à PL-300</h3>
+      <p class="onde">Data Science Academy, em andamento</p>
+      <h4>Agora</h4>
+      <p>Microsoft Power BI para Business Intelligence e Data Science. O que aprendo aplico nos relatórios publicados aqui.</p>
+      <h4>Próxima meta</h4>
+      <p>Certificação Microsoft PL-300, Power BI Data Analyst.</p>
+    </article>
+  </div>
+  <h3 class="prod-t">Cursos concluídos</h3>
+  <ul class="cursos">
+    <li><b>SQL, Structured Query Language</b><span>FGV, 24 h</span><time datetime="2026-11">nov. 2026</time></li>
+    <li><b>Excel Avançado</b><span>Enap, 30 h</span><time datetime="2026-11">nov. 2026</time></li>
+    <li><b>Aplicação do Power BI para Aprimoramento da Gestão</b><span>Enap, 25 h</span><time datetime="2026-11">nov. 2026</time></li>
+    <li><b>Técnico em Administração</b><span>Senac RJ</span><time datetime="2025-07">jul. 2025</time></li>
+  </ul>
+</section>
+
+<section id="experiencia" class="faixa duas">
+  <h2>Experiência</h2>
+  <ol class="exp">
+    <li><div><h3>Assistente administrativo, dados e automação em Saúde Ocupacional</h3><p>Empresa do setor de óleo e gás</p></div><p class="per">jun. 2026 até hoje</p><p>Extração e tratamento das bases, indicadores em Power BI para a diretoria e as automações descritas acima.</p></li>
+    <li><div><h3>Aprendiz</h3><p>Grupo Boticário</p></div><p class="per">jan. 2025 a mar. 2026</p><p>Inventário cíclico com Google Forms e Sheets, painel de divergências de estoque e um plano de ação que cruzou motivo de visita com motivo de perda, apresentado à liderança em um site próprio.</p></li>
+    <li><div><h3>Estágio administrativo</h3><p>Amor Saúde</p></div><p class="per">ago. 2024 a jan. 2025</p><p>Controle de faltas e remarcações para reduzir horários ociosos na agenda médica.</p></li>
+    <li><div><h3>Atendimento e vendas</h3><p>Yes! Idiomas e CNA Idiomas</p></div><p class="per">jan. 2023 a jul. 2024</p><p>Rotina administrativo-financeira, carteira de alunos e atendimento consultivo.</p></li>
+  </ol>
+</section>
+
+<section id="contato" class="contato">
+  <div class="faixa">
+    <h2>Tem um processo manual que ninguém aguenta mais?</h2>
+    <p>Procuro vaga em Dados, BI ou Automação: presencial ou híbrida no Rio de Janeiro, ou remota.</p>
+    <p class="acoes"><a class="bt bt-p" href="mailto:victorsants1015@gmail.com">Enviar e-mail</a><a class="bt" href="https://www.linkedin.com/in/victorsantos-dados" rel="noopener">LinkedIn</a><a class="bt" href="https://github.com/vitoliro" rel="noopener">GitHub</a></p>
+  </div>
+</section>
+</main>
+<footer class="faixa"><p>Victor Santos, Rio de Janeiro. Todos os dados de pessoas e empresas nos relatórios são fictícios.</p></footer>
+<dialog id="zoom" aria-label="Imagem ampliada"><button type="button" class="bt" id="fechar">Fechar</button><img alt=""></dialog>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
