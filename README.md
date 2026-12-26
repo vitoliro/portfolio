@@ -1,6 +1,6 @@
 # Portfólio de Victor Santos
 
-Site estático (HTML, CSS e JavaScript, sem build) publicado na Vercel.
+Site estático (HTML, CSS e JavaScript, sem build) publicado na Vercel: https://victorsantos-dados.vercel.app
 
 - `index.html`: textos das seções
 - `assets/app.js`: painel interativo (`BASE`, `KPIS`) e lista de projetos em uso (`PROD`)
